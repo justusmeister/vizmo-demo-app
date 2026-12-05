@@ -1,5 +1,6 @@
 import {
   ArrowRight,
+  ChevronRight,
   BadgeEuro,
   Check,
   KeyRound,
@@ -13,6 +14,7 @@ import type { ReactNode } from "react";
 import { ButtonLink } from "@/components/ui/button";
 import { cx } from "@/lib/cx";
 import { ChevronEdge } from "./chevron-edge";
+import { FlatFigure } from "./flat-figure";
 import { HeroRibbon } from "./hero-ribbon";
 import { HeroSignup } from "./hero-signup";
 import { HeroVisual } from "./hero-visual";
@@ -28,13 +30,15 @@ import { Container, Section, SectionHeading } from "./section";
  * button below. No glow, no sparkle. Points to the pilot page.
  */
 function PilotPill() {
+  // A quiet editorial line instead of the pill-in-a-pill badge: label, hairline divider, text.
   return (
-    <Link
-      href="/pilot"
-      className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-line bg-white/70 py-1 pr-3 pl-1 text-body text-night transition-colors hover:border-gray hover:bg-white"
-    >
-      <span className="rounded-full bg-mist px-2.5 py-0.5 text-small font-medium text-deep-blue">Pilot</span>
-      <span className="truncate">Wir starten mit wenigen Vermietern</span>
+    <Link href="/pilot" className="group inline-flex max-w-full items-center gap-3 text-body text-slate transition-colors hover:text-night">
+      <span className="flex items-center gap-2 font-medium text-night">
+        <span aria-hidden className="size-1.5 rounded-full bg-blue" />
+        Pilotphase
+      </span>
+      <span aria-hidden className="h-4 w-px bg-gray" />
+      <span className="truncate underline-offset-4 group-hover:underline">Wir starten mit wenigen Vermietern</span>
       <ArrowRight aria-hidden className="size-4 shrink-0 text-blue transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
     </Link>
   );
@@ -105,10 +109,13 @@ function Problem() {
   return (
     <Section tone="surface" className="relative pt-32 sm:pt-40 lg:pt-56">
       <ChevronEdge from="white" />
-      <SectionHeading
-        title="Eine Wohnung neu zu vermieten ist bis heute Handarbeit"
-        lead="Auf eine Wohnung kommen dutzende, in Großstädten hunderte Anfragen. Wer privat vermietet, sortiert Postfächer, stimmt Termine ab und steht am Wochenende in der leeren Wohnung."
-      />
+      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+        <SectionHeading
+          title="Eine Wohnung neu zu vermieten ist bis heute Handarbeit"
+          lead="Auf eine Wohnung kommen dutzende, in Großstädten hunderte Anfragen. Wer privat vermietet, sortiert Postfächer, stimmt Termine ab und steht am Wochenende in der leeren Wohnung."
+        />
+        <FlatFigure className="mx-auto max-w-md lg:max-w-none" />
+      </div>
       {/* Figures step down like the chevron, instead of sitting in three equal boxes. */}
       <dl className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
         {stats.map((stat, index) => (
@@ -307,9 +314,20 @@ function Pricing() {
   );
 }
 
+const flow = ["Inserat", "Bewerbungen", "Auswahl", "Identität", "Slot", "Besichtigung", "Zusage"];
+
 function FinalCta() {
   return (
-    <Section tone="mist">
+    <Section tone="mist" className="overflow-hidden">
+      {/* The flow's steps drift sideways with the scroll (.scroll-band); decorative. */}
+      <div aria-hidden className="scroll-band mb-12 flex w-max items-center gap-6 font-display text-section font-bold whitespace-nowrap text-slate md:mb-16 md:gap-10">
+        {[...flow, ...flow].map((step, index) => (
+          <span key={index} className="flex items-center gap-6 md:gap-10">
+            {step}
+            <ChevronRight className="size-6 text-blue md:size-8" strokeWidth={2.5} />
+          </span>
+        ))}
+      </div>
       <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <h2 className="font-display text-section font-bold">Planen Sie Ihre nächste Vermietung mit vizmo</h2>

@@ -19,7 +19,7 @@ const applicants = [
   { name: "Anna K.", initials: "AK", score: 5, household: "2 Personen" },
 ];
 const sorted = [...applicants].sort((a, b) => b.score - a.score).map((a) => a.name);
-const SORT_STEPS = [2600, 2400, 3600];
+const SORT_STEPS = [1500, 1400, 2400];
 const ROW = 60; // px per row
 
 function Meter({ value }: { value: number }) {
@@ -60,7 +60,7 @@ export function SortDemo() {
             return (
               <li
                 key={a.name}
-                className="absolute inset-x-0 flex items-center gap-3 border-b border-line transition-[top] duration-700 ease-out motion-reduce:transition-none"
+                className="absolute inset-x-0 flex items-center gap-3 border-b border-line transition-[top] duration-500 ease-out motion-reduce:transition-none"
                 style={{ top: position * ROW, height: ROW }}
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mist text-small font-medium">{a.initials}</span>
@@ -94,7 +94,7 @@ const slots = [
   { time: "18:20", taken: true },
   { time: "18:40", taken: false },
 ];
-const BOOK_STEPS = [1800, 1400, 900, 3400];
+const BOOK_STEPS = [1100, 800, 600, 2400];
 
 export function BookingDemo() {
   const { ref, step } = useLoop<HTMLDivElement>(BOOK_STEPS);

@@ -9,6 +9,7 @@ export const metadata: Metadata = {
 };
 
 // Portraits share one framing: eye line at 40 % of the square, eye-to-chin about 21 %, shoulders level.
+// They are shown zoomed to 130 % around the same point (50 %, 42 %), so all three stay aligned.
 const team = [
   {
     name: "Justus Meister",
@@ -18,13 +19,13 @@ const team = [
   },
   {
     name: "Jan Witte",
-    role: "Finanzen und Infrastruktur",
+    role: "Produkt und Infrastruktur",
     photo: "/team/jan-witte.jpg",
     focus: "Kümmert sich um Finanzplanung, Hardware und die Logistik hinter jedem Smartlock.",
   },
   {
     name: "Johanna Spratte",
-    role: "Marktverständnis und Vertrieb",
+    role: "Vertrieb",
     photo: "/team/johanna-spratte.jpg",
     focus: "Spricht mit Vermietern und Interessenten und übersetzt ihre Erfahrungen ins Produkt.",
   },
@@ -43,7 +44,7 @@ export default function TeamPage() {
             <li key={person.name} className="flex flex-col items-center gap-5 text-center">
               <div className="size-40 shrink-0 overflow-hidden rounded-full bg-surface ring-1 ring-line md:size-48">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export without image optimization */}
-                <img src={person.photo} alt={`Porträt von ${person.name}`} width={192} height={192} className="size-full object-cover" />
+                <img src={person.photo} alt={`Porträt von ${person.name}`} width={192} height={192} className="size-full origin-[50%_42%] scale-130 object-cover" />
               </div>
               <div className="flex flex-col items-center">
                 <h2 className="text-h2 font-medium">{person.name}</h2>

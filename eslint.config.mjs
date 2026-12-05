@@ -12,6 +12,8 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // Vendored Hairline kernel (MIT), kept byte-identical to upstream.
+    "src/features/site/hairline/kernel.js",
   ]),
 ]);
 

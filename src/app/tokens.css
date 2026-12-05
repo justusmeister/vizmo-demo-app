@@ -158,3 +158,36 @@
     --text-stage: 3.815rem; /* 61.04 */
   }
 }
+
+/* Hairline figures (features/site/hairline) in the brand palette [Decision]: plates in the
+   surface they sit on, silhouettes Schiefer, creases Lavendel, receding lines Linie, and the one
+   highlight in Vizmo Blau. The kernel's own styles have no specificity, so these win. */
+[data-hairline] {
+  --hairline-plate: var(--color-white);
+  --hairline-hi: var(--color-blue);
+  --hairline-edge: var(--color-slate);
+  --hairline-mid: var(--color-lavender);
+  --hairline-lo: var(--color-line);
+  --hairline-stroke: 1;
+}
+
+/* Scroll band above the homepage's final call to action [Decision]: a row of the flow's steps
+   drifts sideways while the section passes through the viewport. Scroll-driven, so it costs
+   nothing at rest; static where scroll timelines are unsupported or motion is reduced. */
+@keyframes band {
+  from {
+    translate: 0 0;
+  }
+  to {
+    translate: -35% 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .scroll-band {
+      animation: band linear both;
+      animation-timeline: view();
+      animation-range: entry 0% exit 100%;
+    }
+  }
+}

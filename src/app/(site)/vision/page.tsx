@@ -2,6 +2,7 @@ import { Clock, Scale, ShieldCheck } from "lucide-react";
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
 import { PageIntro, Section, SectionHeading } from "@/features/site/section";
+import { VisionMap } from "@/features/site/vision-map";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/vision/" },
@@ -18,7 +19,7 @@ const headlines = [
 const principles = [
   { title: "Zeit zurückgeben", text: "Vermieter sollen entscheiden, nicht koordinieren. Alles, was sich automatisieren lässt, übernimmt vizmo.", icon: Clock },
   { title: "Fair auswählen", text: "Kriterien sortieren, sie schließen niemanden aus. Was das Gleichbehandlungsgesetz schützt, fragen wir gar nicht erst ab.", icon: Scale },
-  { title: "Vertrauen verdienen", text: "Wer seine Wohnung öffnet, braucht Sicherheit. Geprüfte Identitäten, Datensparsamkeit und Hosting in Deutschland sind für uns Grundlage.", icon: ShieldCheck },
+  { title: "Vertrauen verdienen", text: "Wer seine Wohnung öffnet, braucht Sicherheit. Geprüfte Identitäten und Datensparsamkeit sind für uns Grundlage.", icon: ShieldCheck },
 ];
 
 const roadmap = [
@@ -35,6 +36,25 @@ export default function VisionPage() {
         title="Vermieten ohne Terminchaos. Fair für beide Seiten."
         lead="Wir glauben, dass eine Wohnungsbesichtigung so einfach sein sollte wie eine Zugfahrt zu buchen: Termin wählen, hingehen, fertig. Für Vermieter, die ihre Zeit zurückwollen, und für Menschen, die eine Wohnung suchen."
       />
+
+      {/* The map is this page's centrepiece: centred, wide, right after the intro. */}
+      <Section className="overflow-hidden">
+        <div className="mx-auto max-w-2xl text-center">
+          <h2 className="font-display text-section font-bold text-balance">Aus Osnabrück für ganz Deutschland</h2>
+          <p className="mt-4 text-lead text-slate">Hier entwickeln wir vizmo. Nach dem Pilot folgen die sieben größten Städte und dann das ganze Land, Schritt für Schritt.</p>
+        </div>
+        <VisionMap className="mx-auto mt-6 max-w-4xl sm:-my-4 lg:-my-10" />
+        <ul className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-center text-body text-slate">
+          <li className="font-medium text-night">
+            <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-blue align-middle" />
+            Osnabrück, Pilot
+          </li>
+          <li>
+            <span aria-hidden className="mr-2 inline-block size-2 rounded-full border border-slate align-middle" />
+            Hamburg, Berlin, Köln, Düsseldorf, Frankfurt, Stuttgart, München
+          </li>
+        </ul>
+      </Section>
 
       <Section>
         <SectionHeading
