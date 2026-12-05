@@ -15,19 +15,19 @@ const team = [
     name: "Justus Meister",
     role: "IT und Operations",
     photo: "/team/justus-meister.jpg",
-    focus: "Entwickelt die Plattform und sorgt dafür, dass jede Besichtigung reibungslos läuft.",
+    focus: "Entwickelt die Plattform und hält den Betrieb am Laufen, damit jede Besichtigung reibungslos klappt.",
   },
   {
     name: "Jan Witte",
     role: "Produkt und Infrastruktur",
     photo: "/team/jan-witte.jpg",
-    focus: "Kümmert sich um Finanzplanung, Hardware und die Logistik hinter jedem Smartlock.",
+    focus: "Entscheidet, was vizmo als Nächstes kann, und verantwortet Hardware, Smartlocks und ihren Versand.",
   },
   {
     name: "Johanna Spratte",
     role: "Vertrieb und Marketing",
     photo: "/team/johanna-spratte.jpg",
-    focus: "Spricht mit Vermietern und Interessenten und übersetzt ihre Erfahrungen ins Produkt.",
+    focus: "Gewinnt Vermieter für den Pilot, macht vizmo bekannt und bringt ihr Feedback ins Team.",
   },
 ];
 
@@ -41,15 +41,15 @@ export default function TeamPage() {
       <Section>
         <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-3">
           {team.map((person) => (
-            <li key={person.name} className="flex flex-col items-center gap-5 text-center">
+            <li key={person.name} className="flex flex-col items-center gap-6 text-center">
               <div className="size-40 shrink-0 overflow-hidden rounded-full bg-surface ring-1 ring-line md:size-48">
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export without image optimization */}
                 <img src={person.photo} alt={`Porträt von ${person.name}`} width={192} height={192} className="size-full origin-[50%_42%] scale-130 object-cover" />
               </div>
               <div className="flex flex-col items-center">
                 <h2 className="text-h2 font-medium">{person.name}</h2>
-                <p className="mt-1 text-slate">{person.role}</p>
-                <p className="mt-3 max-w-72">{person.focus}</p>
+                <p className="mt-2 text-slate">{person.role}</p>
+                <p className="mt-4 max-w-72">{person.focus}</p>
               </div>
             </li>
           ))}

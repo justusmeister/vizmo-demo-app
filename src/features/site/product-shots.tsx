@@ -11,7 +11,7 @@ type Image = { src: string; width: number; height: number };
 
 function Shot({ desktop, mobile, alt, caption, className }: { desktop: Image; mobile?: Image; alt: string; caption: string; className?: string }) {
   return (
-    <figure className={cx("flex flex-col gap-3", className)}>
+    <figure className={cx("flex flex-col gap-4", className)}>
       <div className={cx("overflow-hidden rounded-card border border-line bg-surface", mobile && "mx-auto w-full max-w-md sm:max-w-none")}>
         <picture>
           {mobile && <source media="(max-width: 639px)" srcSet={mobile.src} width={mobile.width} height={mobile.height} />}
@@ -25,10 +25,10 @@ function Shot({ desktop, mobile, alt, caption, className }: { desktop: Image; mo
 
 function Points({ items }: { items: string[] }) {
   return (
-    <ul className="flex flex-col gap-3">
+    <ul className="flex flex-col gap-4">
       {items.map((item) => (
-        <li key={item} className="flex items-start gap-3">
-          <Check aria-hidden className="mt-1 size-4 shrink-0 text-deep-blue" strokeWidth={2.5} />
+        <li key={item} className="flex items-start gap-4">
+          <Check aria-hidden className="mt-2 size-4 shrink-0 text-deep-blue" strokeWidth={2.5} />
           {item}
         </li>
       ))}
@@ -38,7 +38,7 @@ function Points({ items }: { items: string[] }) {
 
 function Intro({ eyebrow, title, text }: { eyebrow: string; title: string; text: string }) {
   return (
-    <div className="flex flex-col gap-3">
+    <div className="flex flex-col gap-4">
       <p className="text-body font-medium text-deep-blue">{eyebrow}</p>
       <h3 className="font-display text-h1 font-bold md:text-section">{title}</h3>
       <p className="text-slate">{text}</p>
@@ -56,9 +56,9 @@ export function ProductShots() {
         </p>
       </div>
 
-      <div className="mt-16 flex flex-col gap-24 md:mt-20 md:gap-32">
+      <div className="mt-12 flex flex-col gap-24 md:mt-24">
         {/* Sorting: text narrow on the left, the list wide on the right. */}
-        <div className="grid gap-10 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-16">
+        <div className="grid gap-12 lg:grid-cols-[minmax(0,22rem)_1fr] lg:gap-12">
           <div className="flex flex-col gap-6 lg:pt-6">
             <Intro
               eyebrow="Für Vermieter"
@@ -71,8 +71,8 @@ export function ProductShots() {
         </div>
 
         {/* Booking: mirrored, the phone sits on a Nebel block that is cut off at the left edge. */}
-        <div className="grid gap-10 lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-center lg:gap-20">
-          <div className="relative py-10 lg:order-1 lg:py-14">
+        <div className="grid gap-12 lg:grid-cols-[1fr_minmax(0,24rem)] lg:items-center lg:gap-12">
+          <div className="relative py-12 lg:order-1 lg:py-12">
             <div aria-hidden className="absolute inset-y-0 -left-[50vw] right-[18%] bg-mist max-lg:-right-[50vw]" />
             <div className="relative">
               <BookingDemo />

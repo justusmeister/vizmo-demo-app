@@ -92,13 +92,13 @@ export function CookieConsent() {
         <div
           role="region"
           aria-label="Cookie-Hinweis"
-          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-modal border border-line bg-white p-5 shadow-overlay sm:bottom-6 sm:p-6"
+          className="fixed inset-x-3 bottom-3 z-50 mx-auto max-w-xl rounded-modal border border-line bg-white p-6 shadow-overlay sm:bottom-6 sm:p-6"
         >
-          <div className="flex gap-3">
+          <div className="flex gap-4">
             <Cookie aria-hidden className="mt-0.5 size-5 shrink-0 text-deep-blue" />
             <div className="min-w-0">
               <p className="font-medium">Ihre Privatsphäre</p>
-              <p className="mt-1 text-slate">
+              <p className="mt-2 text-slate">
                 Wir nutzen nur technisch notwendige Speicher, damit die Seite funktioniert. Optionale Statistik setzen wir nur
                 mit Ihrer Einwilligung ein. Mehr in der{" "}
                 <Link href="/datenschutz" className="font-medium text-blue underline hover:text-deep-blue">
@@ -108,7 +108,7 @@ export function CookieConsent() {
               </p>
             </div>
           </div>
-          <div className="mt-5 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
+          <div className="mt-6 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
             <Button variant="tertiary" onClick={openSettings} className="sm:order-first">
               Einstellungen
             </Button>
@@ -167,19 +167,19 @@ export function CookieConsent() {
         }
       >
         <ul className="flex flex-col gap-4">
-          <li className="flex flex-col gap-2 rounded-card border border-line p-5 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
+          <li className="flex flex-col gap-2 rounded-card border border-line p-6 sm:flex-row sm:items-start sm:justify-between sm:gap-6">
             <div>
               <p className="text-h2 font-medium">Notwendig</p>
-              <p className="mt-1 text-slate">Speichert Ihre Cookie-Auswahl im Browser. Ohne Einwilligung zulässig.</p>
+              <p className="mt-2 text-slate">Speichert Ihre Cookie-Auswahl im Browser. Ohne Einwilligung zulässig.</p>
             </div>
-            <span className="w-fit shrink-0 rounded-full bg-mist px-3 py-1 text-body font-medium text-night">Immer aktiv</span>
+            <span className="w-fit shrink-0 rounded-full bg-mist px-4 py-1 text-body font-medium text-night">Immer aktiv</span>
           </li>
           <li>
-            <label className="flex cursor-pointer items-start gap-4 rounded-card border border-line p-5 hover:border-gray">
-              <Checkbox checked={statistics} onChange={(event) => setStatistics(event.target.checked)} className="mt-1" />
+            <label className="flex cursor-pointer items-start gap-4 rounded-card border border-line p-6 hover:border-gray">
+              <Checkbox checked={statistics} onChange={(event) => setStatistics(event.target.checked)} className="mt-2" />
               <span>
                 <span className="block text-h2 font-medium">Statistik</span>
-                <span className="mt-1 block text-slate">
+                <span className="mt-2 block text-slate">
                   Zählt Seitenaufrufe mit Vercel Web Analytics, ohne Cookies und ohne Sie wiederzuerkennen. So sehen wir, wie viele Menschen die Seite wann besuchen.
                 </span>
               </span>

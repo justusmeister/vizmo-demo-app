@@ -32,7 +32,7 @@ import { Container, Section, SectionHeading } from "./section";
 function PilotPill() {
   // A quiet editorial line instead of the pill-in-a-pill badge: label, hairline divider, text.
   return (
-    <Link href="/pilot" className="group inline-flex max-w-full items-center gap-3 text-body text-slate transition-colors hover:text-night">
+    <Link href="/pilot" className="group inline-flex max-w-full items-center gap-4 text-body text-slate transition-colors hover:text-night">
       <span className="flex items-center gap-2 font-medium text-night">
         <span aria-hidden className="size-1.5 rounded-full bg-blue" />
         Pilotphase
@@ -47,14 +47,14 @@ function PilotPill() {
 function Hero() {
   return (
     <section className="relative -mt-16 overflow-hidden bg-linear-to-b from-mist/80 to-white to-60% pt-16">
-      <Container className="relative grid grid-cols-1 items-center gap-14 pt-14 pb-20 md:pt-20 lg:grid-cols-[1.35fr_1fr] lg:gap-8 lg:pt-24 lg:pb-28">
+      <Container className="relative grid grid-cols-1 items-center gap-12 pt-12 pb-12 md:pt-24 lg:grid-cols-[1.35fr_1fr] lg:gap-8 lg:pt-24 lg:pb-24">
         <div className="relative z-10 flex min-w-0 flex-col items-start">
           <PilotPill />
           <h1 className="mt-6 max-w-[16ch] font-display text-stage font-bold text-balance text-night">
             Die Plattform für Besichtigungen, die sich selbst organisieren
           </h1>
           <p className="mt-6 max-w-[34ch] text-intro text-slate">Interessenten buchen selbst, das Smartlock öffnet die Tür.</p>
-          <div className="mt-10 w-full">
+          <div className="mt-12 w-full">
             <HeroSignup />
           </div>
         </div>
@@ -76,16 +76,16 @@ function Hero() {
 /** Pilot waitlist page (/pilot): the same fused e-mail field as in the hero, no box around it. */
 export function Pilot() {
   return (
-    <Section id="pilot-anmeldung" tone="mist" className="-mt-16 pt-32 md:pt-40">
+    <Section id="pilot-anmeldung" tone="mist" className="-mt-16 pt-28 md:pt-40">
       <div className="flex max-w-2xl flex-col items-start">
         <h1 id="pilot-title" className="font-display text-hero font-bold text-balance">
           Vermieten Sie bald neu? Werden Sie Pilotvermieter
         </h1>
-        <p className="mt-5 text-lead text-slate">
+        <p className="mt-6 text-lead text-slate">
           Wir starten vizmo mit einer kleinen Gruppe privater Vermieter. Tragen Sie sich ein, dann melden wir uns persönlich,
           sobald es losgeht.
         </p>
-        <div className="mt-10 w-full">
+        <div className="mt-12 w-full">
           <HeroSignup id="pilot" />
         </div>
         <p className="mt-8 text-body text-slate">
@@ -107,9 +107,9 @@ const stats = [
 
 function Problem() {
   return (
-    <Section tone="surface" className="relative pt-32 sm:pt-40 lg:pt-56">
+    <Section tone="surface" className="relative pt-28 sm:pt-36 lg:pt-52">
       <ChevronEdge from="white" />
-      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
+      <div className="grid items-center gap-12 lg:grid-cols-[1fr_1.1fr] lg:gap-12">
         <SectionHeading
           title="Eine Wohnung neu zu vermieten ist bis heute Handarbeit"
           lead="Auf eine Wohnung kommen dutzende, in Großstädten hunderte Anfragen. Wer privat vermietet, sortiert Postfächer, stimmt Termine ab und steht am Wochenende in der leeren Wohnung."
@@ -117,16 +117,16 @@ function Problem() {
         <FlatFigure className="mx-auto max-w-lg lg:max-w-none lg:w-[calc(100%+4rem)]" />
       </div>
       {/* Figures step down like the chevron, instead of sitting in three equal boxes. */}
-      <dl className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
+      <dl className="mt-12 grid gap-12 md:grid-cols-3 md:gap-8">
         {stats.map((stat, index) => (
-          <div key={stat.label} className={cx("flex flex-col gap-1 border-t border-night pt-5", index === 1 && "md:mt-12", index === 2 && "md:mt-24")}>
+          <div key={stat.label} className={cx("flex flex-col gap-2 border-t border-night pt-6", index === 1 && "md:mt-12", index === 2 && "md:mt-24")}>
             <dt className="order-2 font-medium">{stat.label}</dt>
             <dd className="order-1 font-display text-stage font-bold tabular-nums text-night">{stat.value}</dd>
             <dd className="order-3 max-w-[28ch] text-slate">{stat.note}</dd>
           </div>
         ))}
       </dl>
-      <p className="mt-10 text-body text-slate">Quellen: IW Köln Vermieterreport (2026), ImmoScout24 WohnBarometer (Q2/2026)</p>
+      <p className="mt-12 text-body text-slate">Quellen: IW Köln Vermieterreport (2026), ImmoScout24 WohnBarometer (Q2/2026)</p>
     </Section>
   );
 }
@@ -167,9 +167,9 @@ export function HowItWorks({ withHeading = true }: { withHeading?: boolean }) {
   return (
     <Section id="ablauf" tone="surface">
       {withHeading && <SectionHeading title="So funktioniert vizmo" lead={howItWorksLead} />}
-      <ol className={cx("grid gap-x-8 gap-y-10 md:grid-cols-2 xl:grid-cols-5", withHeading && "mt-14")}>
+      <ol className={cx("grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-5", withHeading && "mt-12")}>
         {steps.map((step, index) => (
-          <li key={step.title} className="flex flex-col gap-3 border-t-2 border-night pt-4">
+          <li key={step.title} className="flex flex-col gap-4 border-t-2 border-night pt-4">
             <span className="font-display text-section font-bold tabular-nums text-night">{index + 1}</span>
             <h3 className="text-h2 font-medium">{step.title}</h3>
             <p className="text-slate">{step.text}</p>
@@ -209,15 +209,15 @@ export function BothSides() {
   return (
     <Section>
       <SectionHeading title="Weniger Aufwand für Sie, ein eigener Termin für Interessenten" lead="vizmo nimmt Vermietern die Abstimmung ab und gibt Interessenten einen fairen, planbaren Ablauf." />
-      <div className="mt-14 grid gap-14 md:grid-cols-2 md:gap-0">
+      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-0">
         {sides.map((side, index) => (
-          <div key={side.title} className={cx(index === 1 && "md:mt-20 md:border-l md:border-line md:pl-12", index === 0 && "md:pr-12")}>
+          <div key={side.title} className={cx(index === 1 && "md:mt-12 md:border-l md:border-line md:pl-12", index === 0 && "md:pr-12")}>
             <h3 className="font-display text-h1 font-bold md:text-section">{side.title}</h3>
-            <p className="mt-3 max-w-[42ch] text-slate">{side.lead}</p>
-            <ul className="mt-7 flex flex-col divide-y divide-line border-y border-line">
+            <p className="mt-4 max-w-[42ch] text-slate">{side.lead}</p>
+            <ul className="mt-8 flex flex-col divide-y divide-line border-y border-line">
               {side.points.map((point) => (
-                <li key={point} className="flex items-start gap-3 py-3">
-                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-night" strokeWidth={2.5} />
+                <li key={point} className="flex items-start gap-4 py-4">
+                  <Check aria-hidden className="mt-2 size-4 shrink-0 text-night" strokeWidth={2.5} />
                   {point}
                 </li>
               ))}
@@ -274,16 +274,16 @@ const trust: { title: string; text: string; icon: ReactNode }[] = [
 /** Security and fairness. `edgeFrom` is the tone of the section above, for the chevron edge. */
 export function Trust({ edgeFrom = "white" }: { edgeFrom?: "white" | "surface" }) {
   return (
-    <Section id="sicherheit" tone="night" className="relative overflow-hidden pt-32 sm:pt-40 lg:pt-56">
+    <Section id="sicherheit" tone="night" className="relative overflow-hidden pt-28 sm:pt-36 lg:pt-52">
       <ChevronEdge from={edgeFrom} />
       <SectionHeading
         dark
         title="Sicher für Ihre Wohnung, fair für Interessenten"
         lead="Fremde Menschen in die eigene Wohnung zu lassen, braucht Vertrauen. Deshalb sind Datenschutz, Fairness und Sicherheit bei vizmo eingebaut, nicht nachgerüstet."
       />
-      <ul className="mt-12 grid gap-x-10 gap-y-10 md:grid-cols-2 lg:grid-cols-3">
+      <ul className="mt-12 grid gap-x-12 gap-y-12 md:grid-cols-2 lg:grid-cols-3">
         {trust.map((item) => (
-          <li key={item.title} className="flex flex-col gap-3">
+          <li key={item.title} className="flex flex-col gap-4">
             <span className="text-lavender">{item.icon}</span>
             <h3 className="text-h2">{item.title}</h3>
             <p className="text-lavender">{item.text}</p>
@@ -304,7 +304,7 @@ function Pricing() {
         />
         <div className="flex flex-col gap-4">
           <PricingCard />
-          <Link href="/preise" className="inline-flex items-center gap-1 self-start rounded-button font-medium text-blue hover:text-deep-blue hover:underline">
+          <Link href="/preise" className="inline-flex items-center gap-2 self-start rounded-button font-medium text-blue hover:text-deep-blue hover:underline">
             Alle Details zu den Preisen
             <ArrowRight aria-hidden className="size-4" />
           </Link>
@@ -322,10 +322,10 @@ function FinalCta() {
       {/* The flow's steps run past in an endless loop (.marquee); decorative. On phones the row
           bleeds to the screen edges; from md on it stays inside the content width and fades out at
           both ends, so the page margins stay empty. */}
-      <div aria-hidden className="-mx-4 mb-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] md:mx-0 md:mb-16">
+      <div aria-hidden className="-mx-4 mb-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] md:mx-0 md:mb-12">
         <div className="marquee flex w-max font-display text-section font-bold whitespace-nowrap text-slate">
           {[...flow, ...flow].map((step, index) => (
-            <span key={index} className="flex items-center gap-6 pr-6 md:gap-10 md:pr-10">
+            <span key={index} className="flex items-center gap-6 pr-6 md:gap-12 md:pr-12">
               {step}
               <ChevronRight className="size-6 text-blue md:size-8" strokeWidth={2.5} />
             </span>
@@ -335,9 +335,9 @@ function FinalCta() {
       <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
           <h2 className="font-display text-section font-bold">Planen Sie Ihre nächste Vermietung mit vizmo</h2>
-          <p className="mt-3 text-lead text-slate">Werden Sie Pilotvermieter oder schreiben Sie uns, wenn Sie Fragen haben.</p>
+          <p className="mt-4 text-lead text-slate">Werden Sie Pilotvermieter oder schreiben Sie uns, wenn Sie Fragen haben.</p>
         </div>
-        <div className="flex flex-wrap gap-3">
+        <div className="flex flex-wrap gap-4">
           <ButtonLink href="/pilot" className="h-12 px-6">
             Für den Pilot vormerken
           </ButtonLink>

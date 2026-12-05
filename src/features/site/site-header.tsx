@@ -61,7 +61,7 @@ export function SiteHeader() {
 
   return (
     <>
-      <header className={cx("sticky top-0 z-40 transition-colors duration-200 motion-reduce:transition-none", scrolled || open ? "bg-white/85 backdrop-blur" : "bg-transparent")}>
+      <header className={cx("sticky top-0 z-40 transition-colors duration-200 motion-reduce:transition-none", scrolled || open ? "bg-white/95" : "bg-transparent")}>
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-4 md:px-6">
           {/* Plain link on purpose: clicking the logo reloads the start page, as visitors expect. */}
           {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- deliberate full reload */}
@@ -70,14 +70,14 @@ export function SiteHeader() {
           </a>
 
           <nav aria-label="Hauptnavigation" className="hidden lg:block">
-            <ul className="flex items-center gap-1">
+            <ul className="flex items-center gap-2">
               {siteNav.map((item) => (
                 <li key={item.href}>
                   <Link
                     href={item.href}
                     onClick={(event) => reloadIfCurrent(event, item.href)}
                     aria-current={isCurrent(item.href) ? "page" : undefined}
-                    className="rounded-button px-3 py-2 font-medium text-night hover:bg-mist"
+                    className="rounded-button px-4 py-2 font-medium text-night hover:bg-mist"
                   >
                     {item.label}
                   </Link>
@@ -99,7 +99,7 @@ export function SiteHeader() {
         </div>
       </header>
 
-      {/* Outside the header: its backdrop-blur would become the containing block of a fixed child. */}
+      {/* Outside the header, so the menu panel is positioned against the viewport, not the sticky header. No backdrop blur on the header: re-blurring the animated figures under it on every frame made scrolling stutter. */}
       <div id="mobile-menu" hidden={!open} className="fixed inset-x-0 top-16 bottom-0 z-40 overflow-y-auto bg-white lg:hidden">
         <nav aria-label="Hauptnavigation mobil" className="mx-auto flex max-w-6xl flex-col gap-6 px-4 pt-2 pb-8 md:px-6">
           <ul className="flex flex-col">
@@ -137,7 +137,7 @@ function MenuToggle({ open, onToggle }: { open: boolean; onToggle: () => void })
       aria-expanded={open}
       aria-controls="mobile-menu"
       aria-label={open ? "Menü schließen" : "Menü öffnen"}
-      className="-mr-2.5 inline-flex size-11 items-center justify-center rounded-button text-night transition-colors active:text-gray lg:hidden"
+      className="-mr-2 inline-flex size-11 items-center justify-center rounded-button text-night transition-colors active:text-gray lg:hidden"
     >
       <span aria-hidden className="relative block h-4 w-6">
         <span className={cx(line, "top-0 transition-transform duration-300 ease-in-out", open && "translate-y-1.75 rotate-45")} />

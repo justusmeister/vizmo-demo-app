@@ -42,7 +42,7 @@ export function SortDemo() {
         und Sie laden mit einem Klick ein.
       </p>
       <div aria-hidden>
-        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-3 text-body">
+        <div className="flex flex-wrap items-center gap-x-6 gap-y-2 border-b border-line py-4 text-body">
           <span className="font-medium">Ihre Kriterien</span>
           {["ab 2.600 € netto", "bis 2 Personen", "Einzug ab 1. Februar"].map((c) => (
             <span key={c} className="text-slate">
@@ -60,7 +60,7 @@ export function SortDemo() {
             return (
               <li
                 key={a.name}
-                className="absolute inset-x-0 flex items-center gap-3 border-b border-line transition-[top] duration-500 ease-out motion-reduce:transition-none"
+                className="absolute inset-x-0 flex items-center gap-4 border-b border-line transition-[top] duration-500 ease-out motion-reduce:transition-none"
                 style={{ top: position * ROW, height: ROW }}
               >
                 <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-mist text-small font-medium">{a.initials}</span>
@@ -104,7 +104,7 @@ export function BookingDemo() {
   return (
     <div ref={ref} className="mx-auto w-full max-w-[19rem] rounded-modal border-[6px] border-night bg-white">
       <p className="sr-only">Eingeladene wählen am Handy einen freien Termin und buchen ihn mit einem Tipp. Vergebene Zeiten sind schraffiert.</p>
-      <div aria-hidden className="relative h-[25rem] overflow-hidden px-4 pt-5 pb-4">
+      <div aria-hidden className="relative h-[25rem] overflow-hidden px-4 pt-6 pb-4">
         <div className={cx("flex h-full flex-col transition-opacity duration-300", booked && "opacity-0")}>
           <p className="text-small text-slate">Gneisenaustraße 41</p>
           <p className="mt-0.5 font-display text-h2 font-bold">Termin wählen</p>
@@ -114,7 +114,7 @@ export function BookingDemo() {
               ["Di", "3.11."],
               ["Mi", "4.11."],
             ].map(([d, date], i) => (
-              <span key={d} className={cx("rounded-button border py-1.5", i === 1 ? "border-night bg-night text-white" : "border-line text-slate")}>
+              <span key={d} className={cx("rounded-button border py-2", i === 1 ? "border-night bg-night text-white" : "border-line text-slate")}>
                 <span className="block font-medium">{d}</span>
                 {date}
               </span>
@@ -127,7 +127,7 @@ export function BookingDemo() {
                 <span
                   key={slot.time}
                   className={cx(
-                    "rounded-button border py-2.5 text-center text-body font-medium tabular-nums transition-colors duration-300",
+                    "rounded-button border py-2 text-center text-body font-medium tabular-nums transition-colors duration-300",
                     slot.taken && "border-line bg-[repeating-linear-gradient(135deg,var(--color-line)_0_2px,transparent_2px_7px)] text-gray line-through",
                     !slot.taken && !active && "border-line text-night",
                     active && "border-blue bg-mist text-night",
@@ -149,15 +149,15 @@ export function BookingDemo() {
           </span>
         </div>
 
-        <div className={cx("absolute inset-0 flex flex-col px-4 pt-5 pb-4 transition-opacity duration-500", booked ? "opacity-100" : "pointer-events-none opacity-0")}>
+        <div className={cx("absolute inset-0 flex flex-col px-4 pt-6 pb-4 transition-opacity duration-500", booked ? "opacity-100" : "pointer-events-none opacity-0")}>
           <span className="flex size-10 items-center justify-center rounded-full bg-success text-white">
             <Check className="size-5" strokeWidth={2.5} />
           </span>
           <p className="mt-4 font-display text-h2 font-bold">Termin gebucht</p>
-          <p className="mt-1 tabular-nums text-slate">Di, 3. November, 17:40–18:00</p>
+          <p className="mt-2 tabular-nums text-slate">Di, 3. November, 17:40–18:00</p>
           <div className="mt-6 border-t border-line pt-4 text-body">
             <p className="font-medium">Vor der Besichtigung</p>
-            <p className="mt-1 text-slate">Identität bestätigen und Kaution vormerken lassen. Danach öffnet die Tür nur in Ihrem Zeitfenster.</p>
+            <p className="mt-2 text-slate">Identität bestätigen und Kaution vormerken lassen. Danach öffnet die Tür nur in Ihrem Zeitfenster.</p>
           </div>
           <p className="mt-auto flex items-center gap-2 text-body text-slate">
             <LockKeyhole className="size-4 text-deep-blue" />

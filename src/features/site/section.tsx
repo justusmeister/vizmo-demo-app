@@ -22,7 +22,7 @@ export function Section({
     <section
       id={id}
       className={cx(
-        "scroll-mt-20 py-16 md:py-24",
+        "scroll-mt-20 py-12 md:py-24",
         tone === "white" && "bg-white",
         tone === "surface" && "bg-surface",
         tone === "mist" && "bg-mist",
@@ -48,9 +48,9 @@ export function SectionHeading({ title, lead, className, dark = false }: { title
 export function PageIntro({ title, lead }: { title: string; lead?: ReactNode }) {
   return (
     <div className="-mt-16 border-b border-line bg-surface pt-16">
-      <Container className="py-14 md:py-20">
+      <Container className="py-12 md:py-24">
         <h1 className="max-w-3xl font-display text-hero font-bold">{title}</h1>
-        {lead && <p className="mt-5 max-w-2xl text-lead text-slate">{lead}</p>}
+        {lead && <p className="mt-6 max-w-2xl text-lead text-slate">{lead}</p>}
       </Container>
     </div>
   );

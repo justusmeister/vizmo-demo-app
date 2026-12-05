@@ -48,8 +48,8 @@ export default function PricingPage() {
             <h2 className="font-display text-h1 font-bold">Im Preis enthalten</h2>
             <ul className="mt-6 flex flex-col gap-4">
               {included.map((item) => (
-                <li key={item} className="flex gap-3">
-                  <Check aria-hidden className="mt-1 size-4 shrink-0 text-deep-blue" strokeWidth={2.5} />
+                <li key={item} className="flex gap-4">
+                  <Check aria-hidden className="mt-2 size-4 shrink-0 text-deep-blue" strokeWidth={2.5} />
                   {item}
                 </li>
               ))}
@@ -67,7 +67,7 @@ export default function PricingPage() {
         <SectionHeading title="Fragen zu den Preisen" />
         <dl className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
           {questions.map((item) => (
-            <div key={item.q} className="py-5">
+            <div key={item.q} className="py-6">
               <dt className="text-h2 font-medium">{item.q}</dt>
               <dd className="mt-2 text-slate">{item.a}</dd>
             </div>
@@ -86,9 +86,9 @@ export default function PricingPage() {
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-section font-bold">Werden Sie Pilotvermieter</h2>
-            <p className="mt-3 text-lead text-slate">Tragen Sie sich ein oder schreiben Sie uns, wenn Sie Fragen zu den Preisen haben.</p>
+            <p className="mt-4 text-lead text-slate">Tragen Sie sich ein oder schreiben Sie uns, wenn Sie Fragen zu den Preisen haben.</p>
           </div>
-          <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
+          <div className="grid w-full gap-4 sm:flex sm:w-auto sm:flex-wrap">
             <ButtonLink href="/pilot" className="h-12 px-6">
               Für den Pilot vormerken
             </ButtonLink>

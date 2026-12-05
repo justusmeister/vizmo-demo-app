@@ -24,9 +24,9 @@ export default function HowItWorksPage() {
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-section font-bold">Bereit, Besichtigungen abzugeben?</h2>
-            <p className="mt-3 text-lead text-slate">Werden Sie Pilotvermieter oder schreiben Sie uns, wenn Sie Fragen haben.</p>
+            <p className="mt-4 text-lead text-slate">Werden Sie Pilotvermieter oder schreiben Sie uns, wenn Sie Fragen haben.</p>
           </div>
-          <div className="grid w-full gap-3 sm:flex sm:w-auto sm:flex-wrap">
+          <div className="grid w-full gap-4 sm:flex sm:w-auto sm:flex-wrap">
             <ButtonLink href="/pilot" className="h-12 px-6">
               Für den Pilot vormerken
             </ButtonLink>

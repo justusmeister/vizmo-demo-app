@@ -43,7 +43,7 @@ export default function VisionPage() {
           <h2 className="font-display text-section font-bold text-balance">Aus Osnabrück für ganz Deutschland</h2>
           <p className="mt-4 text-lead text-slate">Hier entwickeln wir vizmo. Nach dem Pilot folgen die sieben größten Städte und dann das ganze Land, Schritt für Schritt.</p>
         </div>
-        <VisionMap className="mx-auto mt-6 max-w-4xl sm:-my-4 lg:-my-10" />
+        <VisionMap className="mx-auto mt-6 max-w-4xl sm:-my-4 lg:-my-12" />
         <ul className="mx-auto mt-6 flex max-w-3xl flex-wrap justify-center gap-x-6 gap-y-2 text-center text-body text-slate">
           <li className="font-medium text-night">
             <span aria-hidden className="mr-2 inline-block size-2 rounded-full bg-blue align-middle" />
@@ -61,7 +61,7 @@ export default function VisionPage() {
           title="Warum es vizmo braucht"
           lead="Der Wohnungsmarkt ist angespannt wie nie. Auf der einen Seite stehen Menschen in langen Schlangen vor einer Besichtigung, auf der anderen Vermieter, die nach jeder Anzeige im Postfach versinken."
         />
-        <ul className="mt-10 grid gap-4 md:grid-cols-3">
+        <ul className="mt-12 grid gap-4 md:grid-cols-3">
           {headlines.map((line) => (
             <li key={line} className="rounded-card border border-line bg-surface p-6 font-display text-h2 font-bold">
               {line}
@@ -80,9 +80,9 @@ export default function VisionPage() {
 
       <Section>
         <SectionHeading title="Woran wir uns halten" />
-        <ul className="mt-10 grid gap-8 md:grid-cols-3">
+        <ul className="mt-12 grid gap-8 md:grid-cols-3">
           {principles.map(({ title, text, icon: Icon }) => (
-            <li key={title} className="flex flex-col gap-3">
+            <li key={title} className="flex flex-col gap-4">
               <span className="flex size-12 items-center justify-center rounded-card bg-mist text-deep-blue">
                 <Icon aria-hidden className="size-6" />
               </span>
@@ -93,20 +93,27 @@ export default function VisionPage() {
         </ul>
       </Section>
 
+      {/* Roadmap as calm rows beside the heading instead of four narrow columns (owner: too cramped). */}
       <Section tone="night">
-        <SectionHeading dark title="Wohin wir wollen" lead="Wir starten dort, wo der Druck am größten ist, und wachsen Schritt für Schritt." />
-        <ol className="mt-12 grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-          {roadmap.map((item, index) => (
-            <li key={item.title} className="flex flex-col gap-3 border-t-2 border-white/15 pt-5">
-              <span className="text-body font-medium text-lavender">
-                {index + 1}. {item.phase}
-              </span>
-              <h3 className="text-h2">{item.title}</h3>
-              <p className="text-lavender">{item.text}</p>
-            </li>
-          ))}
-        </ol>
-        <p className="mt-10 text-body text-lavender">Quellen: Zensus 2022, IW Köln 2025, Hochrechnung auf Basis Eurostat 2024</p>
+        <div className="grid gap-12 lg:grid-cols-[1fr_1.6fr] lg:gap-12">
+          <div>
+            <SectionHeading dark title="Wohin wir wollen" lead="Wir starten dort, wo der Druck am größten ist, und wachsen Schritt für Schritt." />
+            <p className="mt-8 text-body text-lavender">Quellen: Zensus 2022, IW Köln 2025, Hochrechnung auf Basis Eurostat 2024</p>
+          </div>
+          <ol className="border-b border-white/15">
+            {roadmap.map((item, index) => (
+              <li key={item.title} className="grid gap-2 border-t border-white/15 py-6 sm:grid-cols-[8rem_1fr] sm:gap-6">
+                <span className="text-body font-medium text-lavender tabular-nums">
+                  {String(index + 1).padStart(2, "0")} · {item.phase}
+                </span>
+                <div>
+                  <h3 className="text-h2">{item.title}</h3>
+                  <p className="mt-2 max-w-[52ch] text-lavender">{item.text}</p>
+                </div>
+              </li>
+            ))}
+          </ol>
+        </div>
       </Section>
 
       <Section tone="mist">

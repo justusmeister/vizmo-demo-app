@@ -169,6 +169,11 @@
   --hairline-mid: var(--color-lavender);
   --hairline-lo: var(--color-line);
   --hairline-stroke: 1;
+  /* Performance: the figure repaints on its own layer and never makes the page re-layout. */
+  contain: layout paint;
+}
+[data-hairline] > svg {
+  will-change: transform;
 }
 
 /* Marquee above the homepage's final call to action [Decision]: the flow's steps run past in a
@@ -180,13 +185,13 @@
   }
 }
 /* Hero ribbon [Decision]: after the strands have drawn, a faint light runs along them now and
-   then, upper chevron first, like the two steps of the mark being walked. Each strand is a dash of
+   then (6.5 s cycle, about 4.5 s of travel), upper chevron first, like the two steps of the mark being walked. Each strand is a dash of
    16 % of its length (pathLength 1) that waits offscreen at rest. */
 @keyframes sheen {
   0% {
     stroke-dashoffset: 0.16;
   }
-  45%,
+  70%,
   100% {
     stroke-dashoffset: -1;
   }
@@ -194,8 +199,9 @@
 @media (prefers-reduced-motion: no-preference) {
   .marquee {
     animation: marquee 45s linear infinite;
+    will-change: translate;
   }
   .ribbon-sheen {
-    animation: sheen 9s cubic-bezier(0.45, 0, 0.25, 1) infinite both;
+    animation: sheen 6.5s cubic-bezier(0.45, 0, 0.25, 1) infinite both;
   }
 }

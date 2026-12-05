@@ -173,7 +173,7 @@ export function ContactForm() {
   }
 
   return (
-    <form onSubmit={forward} noValidate className="flex flex-col border-t-2 border-night pt-5">
+    <form onSubmit={forward} noValidate className="flex flex-col border-t-2 border-night pt-6">
       <Honeypot />
       <div className="flex items-center justify-between gap-4 text-body text-slate">
         <span aria-live="polite">
@@ -185,7 +185,7 @@ export function ContactForm() {
           </Button>
         )}
       </div>
-      <Progress value={position + 1} max={steps.length} label="Fortschritt" className="mt-3" />
+      <Progress value={position + 1} max={steps.length} label="Fortschritt" className="mt-4" />
 
       <h2 ref={headingRef} tabIndex={-1} className="mt-8 font-display text-h1 font-bold outline-none md:text-display">
         {stepTitles[step]}
@@ -217,7 +217,7 @@ export function ContactForm() {
             {asked.map((q) =>
               q.options ? (
                 <fieldset key={q.key} className="flex flex-col gap-2">
-                  <legend className="mb-1.5 font-medium text-slate">{q.label}</legend>
+                  <legend className="mb-2 font-medium text-slate">{q.label}</legend>
                   <div className="flex flex-wrap gap-2">
                     {q.options.map((option) => (
                       <ChoiceChip key={option} selected={answers[q.key] === option} onClick={() => setAnswers((a) => ({ ...a, [q.key]: option }))}>
@@ -248,7 +248,7 @@ export function ContactForm() {
         )}
 
         {step === 3 && (
-          <div className="grid gap-5 sm:grid-cols-2">
+          <div className="grid gap-6 sm:grid-cols-2">
             <Input label="Name" autoComplete="name" maxLength={limits.name} value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />
             <Input
               label="E-Mail-Adresse"
@@ -280,7 +280,7 @@ export function ContactForm() {
       </div>
 
       {step > 0 && (
-        <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
+        <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-6">
           <Button type="submit" loading={sending} className="h-12 w-full px-6 sm:w-auto" icon={step === 4 ? <Send aria-hidden className="size-4" /> : undefined}>
             {step === 4 ? "Nachricht senden" : "Weiter"}
           </Button>
@@ -300,7 +300,7 @@ export function ContactForm() {
 
 function Row({ label, value, onEdit, multiline = false }: { label: string; value: string; onEdit: () => void; multiline?: boolean }) {
   return (
-    <div className="flex items-start gap-4 py-3">
+    <div className="flex items-start gap-4 py-4">
       <div className="min-w-0 flex-1">
         <dt className="text-body text-slate">{label}</dt>
         <dd className={cx("mt-0.5 break-words", multiline && "line-clamp-4 whitespace-pre-line")}>{value}</dd>

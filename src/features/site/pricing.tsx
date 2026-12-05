@@ -50,20 +50,20 @@ export function ComparisonTable() {
   return (
     <>
       {/* Phones: one block per criterion, so nothing scrolls sideways. */}
-      <ul className="mt-10 flex flex-col gap-8 md:hidden">
+      <ul className="mt-12 flex flex-col gap-8 md:hidden">
         {comparison.map((row) => (
           <li key={row.label} className="border-t-2 border-night pt-4">
             <p className="font-medium">{row.label}</p>
-            <dl className="mt-3 flex flex-col">
-              <div className="flex justify-between gap-4 border-b border-line py-2.5">
+            <dl className="mt-4 flex flex-col">
+              <div className="flex justify-between gap-4 border-b border-line py-2">
                 <dt className="text-slate">Makler</dt>
                 <dd className="text-right">{row.makler}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-line py-2.5">
+              <div className="flex justify-between gap-4 border-b border-line py-2">
                 <dt className="text-slate">Selbst vermieten</dt>
                 <dd className="text-right">{row.selbst}</dd>
               </div>
-              <div className="mt-2 flex justify-between gap-4 bg-night px-3 py-3 text-white">
+              <div className="mt-2 flex justify-between gap-4 bg-night px-4 py-4 text-white">
                 <dt className="font-display font-bold">vizmo</dt>
                 <dd className="text-right font-medium">{row.vizmo}</dd>
               </div>
@@ -71,7 +71,7 @@ export function ComparisonTable() {
           </li>
         ))}
       </ul>
-      <table className="mt-14 hidden w-full border-collapse text-left md:table">
+      <table className="mt-12 hidden w-full border-collapse text-left md:table">
         <thead>
           <tr>
             <th scope="col" className="w-[22%] border-b-2 border-night px-4 pb-4 align-bottom">
@@ -83,7 +83,7 @@ export function ComparisonTable() {
             <th scope="col" className="border-b-2 border-night px-4 pb-4 align-bottom font-medium">
               Selbst vermieten
             </th>
-            <th scope="col" className="w-[30%] border-b-2 border-night bg-night px-5 pt-7 pb-4 align-bottom font-display text-h2 font-bold text-white">
+            <th scope="col" className="w-[30%] border-b-2 border-night bg-night px-6 pt-8 pb-4 align-bottom font-display text-h2 font-bold text-white">
               vizmo
             </th>
           </tr>
@@ -98,7 +98,7 @@ export function ComparisonTable() {
                 </th>
                 <td className={cx("px-4 py-4 align-top", !last && "border-b border-line")}>{row.makler}</td>
                 <td className={cx("px-4 py-4 align-top", !last && "border-b border-line")}>{row.selbst}</td>
-                <td className={cx("bg-night px-5 py-4 align-top font-medium text-white", !last ? "border-b border-white/15" : "pb-7")}>{row.vizmo}</td>
+                <td className={cx("bg-night px-6 py-4 align-top font-medium text-white", !last ? "border-b border-white/15" : "pb-8")}>{row.vizmo}</td>
               </tr>
             );
           })}
