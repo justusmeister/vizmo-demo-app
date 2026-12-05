@@ -4,6 +4,7 @@ import Link from "next/link";
 import { ButtonLink } from "@/components/ui/button";
 import { ComparisonTable, PricingCard } from "@/features/site/pricing";
 import { PageIntro, Section, SectionHeading } from "@/features/site/section";
+import { FlowMarquee } from "@/features/site/flow-marquee";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/preise/" },
@@ -83,6 +84,7 @@ export default function PricingPage() {
       </Section>
 
       <Section tone="mist">
+        <FlowMarquee />
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-section font-bold">Werden Sie Pilotvermieter</h2>

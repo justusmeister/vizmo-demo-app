@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
 import { PageIntro, Section, SectionHeading } from "@/features/site/section";
 import { VisionMap } from "@/features/site/vision-map";
+import { FlowMarquee } from "@/features/site/flow-marquee";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/vision/" },
@@ -117,6 +118,7 @@ export default function VisionPage() {
       </Section>
 
       <Section tone="mist">
+        <FlowMarquee />
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <SectionHeading title="Bauen Sie mit uns" lead="Wir suchen Vermieter für unseren Pilot und Partner, die den Wohnungsmarkt fairer machen wollen." />
           <ButtonLink href="/kontakt" className="h-12 px-6">

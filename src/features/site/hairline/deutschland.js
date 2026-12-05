@@ -18,7 +18,7 @@ const {
   flatDot, mk, place, pointer, put, register, disposer, solid,
 } = HL;
 
-const K = 6, STEP = 10, ROW = 8.66, RP = 3.1, HMAX = 34, BASE = 1.6, Q = Math.SQRT1_2;
+const K = 6, STEP = 8.5, ROW = 7.36, RP = 2.65, HMAX = 34, BASE = 1.6, Q = Math.SQRT1_2;
 /** lon/lat to the map's own axes in world units: e runs east, s runs south. */
 const geo = (lon, lat) => [((lon - 10.4) * 70) / K, ((51.2 - lat) * 111) / K];
 /** The map turned onto the iso ground so north points up the screen. */
@@ -26,12 +26,22 @@ const world = (e, s) => [(e + s) * Q, (s - e) * Q];
 const back = (x, y) => [(x - y) * Q, (x + y) * Q];
 
 const BORDER = [
-  [8.6, 55.05], [9.45, 54.82], [10.05, 54.45], [11.0, 54.35], [11.65, 54.12], [12.3, 54.22], [13.1, 54.45], [13.75, 54.55],
-  [14.25, 53.9], [14.4, 53.3], [14.75, 52.6], [14.62, 51.8], [15.0, 51.1], [14.3, 50.88], [13.5, 50.6], [12.3, 50.25],
-  [12.5, 49.7], [13.4, 49.1], [13.8, 48.75], [13.0, 48.3], [12.85, 47.7], [12.2, 47.65], [11.1, 47.4], [10.2, 47.3],
-  [9.6, 47.55], [8.6, 47.7], [7.6, 47.6], [7.65, 48.3], [8.2, 48.98], [7.4, 49.15], [6.4, 49.45], [6.4, 49.8],
-  [6.1, 50.3], [6.0, 50.8], [6.2, 51.5], [5.95, 51.85], [6.8, 51.95], [7.0, 52.6], [7.2, 53.25], [8.0, 53.65],
-  [8.55, 53.5], [8.9, 53.9], [8.75, 54.35], [8.85, 54.7],
+  // Clockwise from the Danish border: Baltic coast, Oder and Neisse, the Ore Mountains, the
+  // Bavarian Forest, the Alps, Lake Constance, the Upper Rhine, Saarland, the Eifel, the Lower Rhine,
+  // the Ems, the North Sea coast. Islands left out. Accurate to a few kilometres, not more.
+  [8.66, 54.91], [9.42, 54.83], [9.9, 54.79], [10.03, 54.5], [10.17, 54.43], [10.75, 54.32], [11.08, 54.43],
+  [11.0, 54.0], [10.88, 53.96], [11.45, 54.0], [12.1, 54.18], [12.45, 54.42], [13.0, 54.43], [13.4, 54.62],
+  [13.65, 54.35], [13.85, 54.1], [14.22, 53.93], [14.41, 53.33], [14.13, 52.85], [14.6, 52.6], [14.55, 52.33],
+  [14.72, 52.1], [14.72, 51.6], [15.0, 51.15], [14.82, 50.87], [14.62, 50.92], [14.4, 50.95], [14.0, 50.82],
+  [13.55, 50.7], [13.0, 50.43], [12.45, 50.3], [12.1, 50.32], [12.33, 50.17], [12.5, 49.95], [12.45, 49.7],
+  [12.95, 49.35], [13.4, 49.05], [13.84, 48.77], [13.45, 48.56], [13.0, 48.28], [12.95, 47.95], [13.08, 47.65],
+  [13.0, 47.48], [12.75, 47.68], [12.2, 47.6], [11.6, 47.58], [11.1, 47.4], [10.45, 47.55], [10.2, 47.27],
+  [9.95, 47.53], [9.6, 47.53], [9.17, 47.66], [8.75, 47.72], [8.5, 47.6], [8.2, 47.6], [7.6, 47.58],
+  [7.55, 48.0], [7.8, 48.6], [8.2, 48.97], [7.6, 49.05], [7.05, 49.12], [6.73, 49.17], [6.36, 49.47],
+  [6.5, 49.8], [6.13, 50.13], [6.4, 50.32], [6.02, 50.75], [5.87, 51.05], [6.17, 51.2], [6.08, 51.5],
+  [5.95, 51.8], [6.4, 51.85], [6.8, 51.97], [7.05, 52.25], [6.7, 52.48], [7.05, 52.65], [7.2, 53.0],
+  [7.2, 53.25], [7.0, 53.45], [7.3, 53.68], [8.0, 53.72], [8.15, 53.52], [8.3, 53.45], [8.55, 53.55],
+  [8.7, 53.87], [9.0, 53.85], [8.85, 54.1], [8.6, 54.33], [8.95, 54.5], [8.6, 54.75],
 ].map(([lon, lat]) => geo(lon, lat));
 
 const CITIES = [
@@ -61,19 +71,19 @@ function mount({ stage, svg, read }, value) {
   let reach = value, chosen = null;
 
   const g = mk("g", {}, svg);
-  // The border on the ground, painted first so every pillar stands over it.
+  // The border on the ground, a Lavendel line (mid), painted first so every pillar stands over it.
   const flat = BORDER.map(([e, s]) => world(e, s));
-  mk("path", { class: "nf lo", d: poly(fillet(flat, flat.map(() => 2.5), 3).map(([x, y]) => P(x, y, 0))) }, g);
+  mk("path", { class: "nf", d: poly(fillet(flat, flat.map(() => 1.2), 3).map(([x, y]) => P(x, y, 0))) }, g);
 
   // One pillar per cell of a staggered grid whose centre lies in the country, back to front
   // (by s, then e). Alternate rows shift half a step, so the pillars interleave like a field.
   const pillars = [];
-  for (let j = 0; j < 18; j++) for (let i = 0; i < 12; i++) {
-    const e = -55 + i * STEP + (j % 2) * STEP / 2, s = -72 + j * ROW;
+  for (let j = 0; j < 22; j++) for (let i = 0; i < 14; i++) {
+    const e = -56 + i * STEP + (j % 2) * STEP / 2, s = -72 + j * ROW;
     if (!inside(e, s)) continue;
     const [x, y] = world(e, s);
     const ring = circ(RP, 16).map((q) => ({ ...q, u: q.u + x, v: q.v + y }));
-    const inner = circ(RP - 0.9, 16).map((q) => ({ ...q, u: q.u + x, v: q.v + y }));
+    const inner = circ(RP - 0.8, 16).map((q) => ({ ...q, u: q.u + x, v: q.v + y }));
     pillars.push({ e, s, x, y, ring, inner, el: solid(g), h0: BASE, tw: null, drawn: NaN, city: null });
   }
   // Each city takes the pillar nearest to it; Osnabrück stands tall at rest, the others a little.
@@ -147,7 +157,7 @@ export const deutschland = {
   name: "deutschland",
   means: "Germany as a field of pillars: the land rises around the city under the pointer, starting from Osnabrück.",
   rules: [1, 2, 3, 5],
-  range: [1.4, 2.4, 3.6],
-  tour: [[126, 125], [289, 116], [234, 280], null],
+  range: [1.6, 2.8, 4.2],
+  tour: [[128, 121], [290, 112], [235, 277], null],
   mount,
 };

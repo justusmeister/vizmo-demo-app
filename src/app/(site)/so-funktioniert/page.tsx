@@ -3,6 +3,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { BothSides, HowItWorks, howItWorksLead, Trust } from "@/features/site/home";
 import { ProductShots } from "@/features/site/product-shots";
 import { PageIntro, Section } from "@/features/site/section";
+import { FlowMarquee } from "@/features/site/flow-marquee";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/so-funktioniert/" },
@@ -21,6 +22,7 @@ export default function HowItWorksPage() {
       <BothSides />
       <Trust />
       <Section tone="mist">
+        <FlowMarquee />
         <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
           <div className="max-w-2xl">
             <h2 className="font-display text-section font-bold">Bereit, Besichtigungen abzugeben?</h2>
