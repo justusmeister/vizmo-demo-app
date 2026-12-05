@@ -54,9 +54,9 @@ const falloff = (u) =>
 
 function mount({ stage, svg, read }, value) {
   const bag = disposer();
-  const C = Cam(45, 0.5, 3.1);
+  const C = Cam(45, 0.78, 2.6);
   const box = BORDER.map(([e, s]) => [...world(e, s), 0]).concat([[...world(...CITIES[2].at), HMAX]]);
-  fit(C, box, 200, 170);
+  fit(C, box, 200, 166);
   const P = proj(C), front = facing(C);
   let reach = value, chosen = null;
 
@@ -148,6 +148,6 @@ export const deutschland = {
   means: "Germany as a field of pillars: the land rises around the city under the pointer, starting from Osnabrück.",
   rules: [1, 2, 3, 5],
   range: [1.4, 2.4, 3.6],
-  tour: [[187, 111], [280, 134], [230, 243], null],
+  tour: [[126, 125], [289, 116], [234, 280], null],
   mount,
 };

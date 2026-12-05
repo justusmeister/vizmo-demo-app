@@ -3,7 +3,8 @@ import type { CSSProperties } from "react";
 // Homepage hero graphic: the vizmo double chevron, drawn as a ribbon of fine parallel
 // strands (upper chevron Vizmo Blau into Lavendel, lower chevron Lavendel into Nebel, as in
 // the mark). The strands draw themselves once on load, upper chevron first: "two guided
-// steps that arrive". No motion under prefers-reduced-motion. Decorative only.
+// steps that arrive". Afterwards a faint light runs along them every few seconds (.ribbon-sheen in
+// tokens.css). No motion under prefers-reduced-motion. Decorative only.
 
 const strands = Array.from({ length: 11 }, (_, i) => (i - 5) * 22);
 
@@ -22,6 +23,20 @@ function Strands({ apexY, gradient, delay }: { apexY: number; gradient: string; 
           strokeDasharray="1 1"
           className="animate-draw motion-reduce:animate-none"
           style={{ animationDelay: `${delay + i * 0.04}s` } as CSSProperties}
+        />
+      ))}
+      {/* The sheen: a faint white dash per strand that runs along it after the draw (.ribbon-sheen). */}
+      {strands.map((dy, i) => (
+        <polyline
+          key={`sheen-${dy}`}
+          points={chevron(apexY, dy)}
+          pathLength={1}
+          stroke="var(--color-white)"
+          strokeOpacity={0.55}
+          strokeDasharray="0.16 2"
+          strokeDashoffset={0.16}
+          className="ribbon-sheen"
+          style={{ animationDelay: `${delay + 2.4 + i * 0.06}s` } as CSSProperties}
         />
       ))}
     </g>

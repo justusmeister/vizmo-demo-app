@@ -25,7 +25,7 @@ const team = [
   },
   {
     name: "Johanna Spratte",
-    role: "Vertrieb",
+    role: "Vertrieb und Marketing",
     photo: "/team/johanna-spratte.jpg",
     focus: "Spricht mit Vermietern und Interessenten und übersetzt ihre Erfahrungen ins Produkt.",
   },

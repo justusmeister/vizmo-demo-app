@@ -109,12 +109,12 @@ function Problem() {
   return (
     <Section tone="surface" className="relative pt-32 sm:pt-40 lg:pt-56">
       <ChevronEdge from="white" />
-      <div className="grid items-center gap-10 lg:grid-cols-[1.1fr_1fr] lg:gap-16">
+      <div className="grid items-center gap-10 lg:grid-cols-[1fr_1.1fr] lg:gap-16">
         <SectionHeading
           title="Eine Wohnung neu zu vermieten ist bis heute Handarbeit"
           lead="Auf eine Wohnung kommen dutzende, in Großstädten hunderte Anfragen. Wer privat vermietet, sortiert Postfächer, stimmt Termine ab und steht am Wochenende in der leeren Wohnung."
         />
-        <FlatFigure className="mx-auto max-w-md lg:max-w-none" />
+        <FlatFigure className="mx-auto max-w-lg lg:max-w-none lg:w-[calc(100%+4rem)]" />
       </div>
       {/* Figures step down like the chevron, instead of sitting in three equal boxes. */}
       <dl className="mt-14 grid gap-10 md:grid-cols-3 md:gap-8">
@@ -318,15 +318,19 @@ const flow = ["Inserat", "Bewerbungen", "Auswahl", "Identität", "Slot", "Besich
 
 function FinalCta() {
   return (
-    <Section tone="mist" className="overflow-hidden">
-      {/* The flow's steps drift sideways with the scroll (.scroll-band); decorative. */}
-      <div aria-hidden className="scroll-band mb-12 flex w-max items-center gap-6 font-display text-section font-bold whitespace-nowrap text-slate md:mb-16 md:gap-10">
-        {[...flow, ...flow].map((step, index) => (
-          <span key={index} className="flex items-center gap-6 md:gap-10">
-            {step}
-            <ChevronRight className="size-6 text-blue md:size-8" strokeWidth={2.5} />
-          </span>
-        ))}
+    <Section tone="mist">
+      {/* The flow's steps run past in an endless loop (.marquee); decorative. On phones the row
+          bleeds to the screen edges; from md on it stays inside the content width and fades out at
+          both ends, so the page margins stay empty. */}
+      <div aria-hidden className="-mx-4 mb-12 overflow-hidden [mask-image:linear-gradient(to_right,transparent,black_12%,black_88%,transparent)] md:mx-0 md:mb-16">
+        <div className="marquee flex w-max font-display text-section font-bold whitespace-nowrap text-slate">
+          {[...flow, ...flow].map((step, index) => (
+            <span key={index} className="flex items-center gap-6 pr-6 md:gap-10 md:pr-10">
+              {step}
+              <ChevronRight className="size-6 text-blue md:size-8" strokeWidth={2.5} />
+            </span>
+          ))}
+        </div>
       </div>
       <div className="flex flex-col items-start gap-6 md:flex-row md:items-center md:justify-between">
         <div className="max-w-2xl">
