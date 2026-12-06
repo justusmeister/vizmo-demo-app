@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     type: "website",
     locale: "de_DE",
     siteName: "vizmo",
-    images: [{ url: "/og-image.png", width: 1200, height: 630, alt: "vizmo: Besichtigungen, die sich selbst organisieren." }],
+    images: [{ url: "/og-image.png?v=2", width: 1200, height: 630, alt: "vizmo" }],
   },
   twitter: { card: "summary_large_image" },
 };
