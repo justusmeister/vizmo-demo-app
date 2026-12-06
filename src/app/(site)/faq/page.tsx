@@ -1,6 +1,7 @@
 import { ChevronDown } from "lucide-react";
 import type { Metadata } from "next";
 import Link from "next/link";
+import { AskUs } from "@/features/site/intro-asides";
 import { PageIntro, Section } from "@/features/site/section";
 
 export const metadata: Metadata = {
@@ -64,7 +65,7 @@ const groups = [
 export default function FaqPage() {
   return (
     <>
-      <PageIntro title="Häufige Fragen" lead="Die wichtigsten Antworten rund um vizmo. Ihre Frage ist nicht dabei? Schreiben Sie uns." />
+      <PageIntro title="Häufige Fragen" lead="Die wichtigsten Antworten rund um vizmo, für Vermieter und für Interessenten." aside={<AskUs />} />
       <Section>
         <div className="grid gap-12 lg:grid-cols-[16rem_1fr]">
           <nav aria-label="Themen" className="hidden lg:block">

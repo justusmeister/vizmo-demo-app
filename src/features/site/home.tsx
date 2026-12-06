@@ -32,13 +32,17 @@ import { Container, Section, SectionHeading } from "./section";
 function PilotPill() {
   // A quiet editorial line instead of the pill-in-a-pill badge: label, hairline divider, text.
   return (
-    <Link href="/pilot" className="group inline-flex max-w-full items-center gap-4 text-body text-slate transition-colors hover:text-night">
+    <Link href="/pilot" className="group -my-2 inline-flex max-w-full items-center gap-4 py-2 text-body text-slate transition-colors hover:text-night">
       <span className="flex items-center gap-2 font-medium text-night">
         <span aria-hidden className="size-1.5 rounded-full bg-blue" />
         Pilotphase
       </span>
       <span aria-hidden className="h-4 w-px bg-gray" />
-      <span className="truncate underline-offset-4 group-hover:underline">Wir starten mit wenigen Vermietern</span>
+      {/* Phones get a short line that never truncates; the full sentence from sm up. */}
+      <span className="underline-offset-4 group-hover:underline">
+        <span className="sm:hidden">Jetzt vormerken</span>
+        <span className="hidden sm:inline">Wir starten mit wenigen Vermietern</span>
+      </span>
       <ArrowRight aria-hidden className="size-4 shrink-0 text-blue transition-transform group-hover:translate-x-0.5 motion-reduce:transition-none" />
     </Link>
   );
@@ -73,28 +77,107 @@ function Hero() {
   );
 }
 
-/** Pilot waitlist page (/pilot): the same fused e-mail field as in the hero, no box around it. */
+const pilotNext = [
+  { title: "Eintragen", text: "Eine E-Mail-Adresse genügt." },
+  { title: "Wir melden uns persönlich", text: "Sie sprechen direkt mit uns, dem Gründerteam." },
+  { title: "Ihre erste Vermietung mit vizmo", text: "Das Smartlock kommt per Post, Ihr Inserat steht in wenigen Minuten." },
+];
+
+/**
+ * Pilot waitlist page (/pilot): the same fused e-mail field as in the hero, no box around it. On
+ * the right „So geht es weiter": three steps on a hairline, the first one filled (you are here).
+ */
 export function Pilot() {
   return (
     <Section id="pilot-anmeldung" tone="mist" className="-mt-16 pt-28 md:pt-40">
-      <div className="flex max-w-2xl flex-col items-start">
-        <h1 id="pilot-title" className="font-display text-hero font-bold text-balance">
-          Vermieten Sie bald neu? Werden Sie Pilotvermieter
-        </h1>
-        <p className="mt-6 text-lead text-slate">
-          Wir starten vizmo mit einer kleinen Gruppe privater Vermieter. Tragen Sie sich ein, dann melden wir uns persönlich,
-          sobald es losgeht.
-        </p>
-        <div className="mt-12 w-full">
-          <HeroSignup id="pilot" />
+      <div className="grid items-center gap-12 lg:grid-cols-[1.2fr_1fr]">
+        <div className="flex max-w-2xl flex-col items-start">
+          <h1 id="pilot-title" className="font-display text-hero font-bold text-balance">
+            Vermieten Sie bald neu? Werden Sie Pilotvermieter
+          </h1>
+          <p className="mt-6 text-lead text-slate">
+            Wir starten vizmo mit einer kleinen Gruppe privater Vermieter. Tragen Sie sich ein, dann melden wir uns persönlich,
+            sobald es losgeht.
+          </p>
+          <div className="mt-12 w-full">
+            <HeroSignup id="pilot" />
+          </div>
+          <p className="mt-8 text-body text-slate">
+            Wir nutzen Ihre E-Mail-Adresse nur für das Pilotprojekt.{" "}
+            <Link href="/datenschutz" className="font-medium text-deep-blue hover:underline">
+              Datenschutz
+            </Link>
+          </p>
         </div>
-        <p className="mt-8 text-body text-slate">
-          Wir nutzen Ihre E-Mail-Adresse nur für das Pilotprojekt.{" "}
-          <Link href="/datenschutz" className="font-medium text-deep-blue hover:underline">
-            Datenschutz
-          </Link>
-        </p>
+        <div className="rounded-modal bg-white p-6 md:p-8">
+          <h2 className="font-display text-h2 font-bold">So geht es weiter</h2>
+          <ol className="mt-6 flex flex-col">
+            {pilotNext.map((step, index) => (
+              <li key={step.title} className="relative flex gap-4 pb-6 last:pb-0">
+                {/* The hairline runs from one marker to the next. */}
+                {index < pilotNext.length - 1 && <span aria-hidden className="absolute top-8 bottom-0 left-4 w-px -translate-x-1/2 bg-line" />}
+                <span
+                  className={cx(
+                    "flex size-8 shrink-0 items-center justify-center rounded-full text-small font-medium tabular-nums",
+                    index === 0 ? "bg-night text-white" : "bg-white text-night ring-1 ring-line",
+                  )}
+                >
+                  {index + 1}
+                </span>
+                <span className="pt-1">
+                  <span className="block font-medium">{step.title}</span>
+                  <span className="mt-2 block text-slate">{step.text}</span>
+                </span>
+              </li>
+            ))}
+          </ol>
+        </div>
       </div>
+    </Section>
+  );
+}
+
+const pilotTerms = [
+  {
+    title: "Was Sie bekommen",
+    points: [
+      "Persönliche Begleitung durch das Gründerteam bei Ihrer ersten Vermietung",
+      "Nuki Smart Lock und LTE-Stick per Post, Montage ohne Bohren",
+      "Bewerbungen sortiert nach Ihren Kriterien, geprüfte Identität, Slots rund um die Uhr",
+    ],
+  },
+  {
+    title: "Was wir uns wünschen",
+    points: [
+      "Eine Wohnung, die Sie in den nächsten Monaten neu vermieten",
+      "Ehrliches Feedback, was gut läuft und was nicht",
+      "Ein kurzes Gespräch nach der Vermietung",
+    ],
+  },
+];
+
+/** /pilot below the sign-up: what the pilot means for both sides, then the steps in one line. */
+export function PilotDetails() {
+  return (
+    <Section>
+      <SectionHeading title="Was der Pilot für Sie heißt" lead="Sie vermieten mit vizmo, wir lernen aus jeder Besichtigung. Beides gehört zum Pilot." />
+      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-0">
+        {pilotTerms.map((side, index) => (
+          <div key={side.title} className={cx(index === 1 && "md:border-l md:border-line md:pl-12", index === 0 && "md:pr-12")}>
+            <h3 className="font-display text-h1 font-bold">{side.title}</h3>
+            <ul className="mt-6 flex flex-col divide-y divide-line border-y border-line">
+              {side.points.map((point) => (
+                <li key={point} className="flex items-start gap-4 py-4">
+                  <Check aria-hidden className="mt-2 size-4 shrink-0 text-night" strokeWidth={2.5} />
+                  {point}
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+      <h2 className="mt-24 font-display text-h1 font-bold">So funktioniert vizmo</h2>
+      <StepStrip className="mt-6" linkToDetails />
     </Section>
   );
 }
@@ -131,7 +214,7 @@ function Problem() {
   );
 }
 
-const steps: { title: string; text: string; detail: string }[] = [
+export const steps: { title: string; text: string; detail: string }[] = [
   {
     title: "Inserat anlegen",
     text: "In wenigen Minuten, auf Wunsch direkt aus Ihrem bestehenden Anzeigentext. Sie bekommen einen Bewerbungslink für ImmoScout24, Kleinanzeigen und Co.",
@@ -159,6 +242,32 @@ const steps: { title: string; text: string; detail: string }[] = [
   },
 ];
 
+/**
+ * The five steps as one compact line: number and title only, on a 2 px Nachtblau rule like the
+ * full steps. Used where the steps are named but not explained (homepage product block, the
+ * /so-funktioniert intro). `linkToDetails` adds a jump to the full steps.
+ */
+export function StepStrip({ className, linkToDetails = false }: { className?: string; linkToDetails?: boolean }) {
+  return (
+    <div className={className}>
+      <ol className="grid grid-cols-1 gap-x-6 gap-y-4 min-[480px]:grid-cols-2 lg:grid-cols-5">
+        {steps.map((step, index) => (
+          <li key={step.title} className="flex items-baseline gap-4 border-t-2 border-night pt-4 lg:flex-col lg:gap-2">
+            <span className="font-display text-h1 font-bold tabular-nums text-night">{index + 1}</span>
+            <span className="font-medium">{step.title}</span>
+          </li>
+        ))}
+      </ol>
+      {linkToDetails && (
+        <Link href="/so-funktioniert" className="mt-6 inline-flex items-center gap-2 rounded-button font-medium text-blue hover:text-deep-blue hover:underline">
+          Alle Schritte im Detail
+          <ArrowRight aria-hidden className="size-4" />
+        </Link>
+      )}
+    </div>
+  );
+}
+
 export const howItWorksLead =
   "Fünf Schritte von der Anzeige bis zur Wohnungstür. Sie entscheiden, wer besichtigen darf, den Rest erledigt vizmo.";
 
@@ -166,7 +275,12 @@ export const howItWorksLead =
 export function HowItWorks({ withHeading = true }: { withHeading?: boolean }) {
   return (
     <Section id="ablauf" tone="surface">
-      {withHeading && <SectionHeading title="So funktioniert vizmo" lead={howItWorksLead} />}
+      {withHeading ? (
+        <SectionHeading title="So funktioniert vizmo" lead={howItWorksLead} />
+      ) : (
+        // Keeps the outline h1 → h2 → h3 when the page intro carries the visible heading.
+        <h2 className="sr-only">Die fünf Schritte</h2>
+      )}
       <ol className={cx("grid gap-x-8 gap-y-12 md:grid-cols-2 xl:grid-cols-5", withHeading && "mt-12")}>
         {steps.map((step, index) => (
           <li key={step.title} className="flex flex-col gap-4 border-t-2 border-night pt-4">
@@ -290,9 +404,28 @@ export function Trust({ edgeFrom = "white" }: { edgeFrom?: "white" | "surface" }
           </li>
         ))}
       </ul>
+      {/* The services behind the promises above, named in plain text (no logos: their use needs
+          permission). Only what the site already says vizmo uses. */}
+      <div className="mt-24 grid gap-6 border-t border-white/15 pt-6 lg:grid-cols-[16rem_1fr]">
+        <p className="text-lavender">Womit vizmo arbeitet</p>
+        <ul className="grid gap-6 sm:grid-cols-3">
+          {stack.map((item) => (
+            <li key={item.name}>
+              <p className="font-display text-h2 font-bold">{item.name}</p>
+              <p className="mt-2 text-lavender">{item.role}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
     </Section>
   );
 }
+
+const stack = [
+  { name: "Nuki", role: "Smart Lock und LTE-Stick an der Wohnungstür" },
+  { name: "Didit", role: "Identitätsprüfung mit Ausweis und Selfie" },
+  { name: "Stripe", role: "Kaution, vorgemerkt statt abgebucht" },
+];
 
 function Pricing() {
   return (
@@ -341,11 +474,14 @@ export function Home() {
     <>
       <Hero />
       <Problem />
-      <ProductShots />
-      <HowItWorks />
-      <BothSides />
+      <ProductShots
+        title="So funktioniert vizmo"
+        lead="Fünf Schritte von der Anzeige bis zur Wohnungstür. Sie entscheiden, wer besichtigen darf, den Rest erledigt vizmo. Alle Namen und Daten sind Beispiele."
+        top={<StepStrip linkToDetails />}
+      />
       <Comparison />
-      <Trust edgeFrom="surface" />
+      <BothSides />
+      <Trust />
       <Pricing />
       <FinalCta />
     </>

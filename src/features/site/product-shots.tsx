@@ -1,4 +1,5 @@
 import { Check } from "lucide-react";
+import type { ReactNode } from "react";
 import { cx } from "@/lib/cx";
 import { BookingDemo, SortDemo } from "./process-demos";
 import { Section } from "./section";
@@ -46,15 +47,28 @@ function Intro({ eyebrow, title, text }: { eyebrow: string; title: string; text:
   );
 }
 
-export function ProductShots() {
+const defaultLead = "Für Vermieter am Schreibtisch, für Interessenten unterwegs am Handy. Alle Namen und Daten sind Beispiele.";
+
+/**
+ * On the homepage this is the one "how it works" block: `title`, `lead` and `top` (the compact
+ * step line) replace the separate five-step section, so the page doesn't explain vizmo twice.
+ */
+export function ProductShots({
+  title = "So sieht vizmo im Alltag aus",
+  lead = defaultLead,
+  top,
+}: {
+  title?: string;
+  lead?: ReactNode;
+  top?: ReactNode;
+}) {
   return (
     <Section id="produkt" tone="white" className="overflow-hidden">
       <div className="grid gap-6 lg:grid-cols-[1fr_1fr] lg:items-end">
-        <h2 className="max-w-[16ch] font-display text-section font-bold">So sieht vizmo im Alltag aus</h2>
-        <p className="max-w-xl text-lead text-slate">
-          Für Vermieter am Schreibtisch, für Interessenten unterwegs am Handy. Alle Namen und Daten sind Beispiele.
-        </p>
+        <h2 className="max-w-[16ch] font-display text-section font-bold">{title}</h2>
+        <p className="max-w-xl text-lead text-slate">{lead}</p>
       </div>
+      {top && <div className="mt-12">{top}</div>}
 
       <div className="mt-12 flex flex-col gap-24 md:mt-24">
         {/* Sorting: text narrow on the left, the list wide on the right. */}

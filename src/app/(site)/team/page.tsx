@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { ButtonLink } from "@/components/ui/button";
+import { TeamGlance } from "@/features/site/intro-asides";
 import { PageIntro, Section, SectionHeading } from "@/features/site/section";
 
 export const metadata: Metadata = {
@@ -37,6 +38,7 @@ export default function TeamPage() {
       <PageIntro
         title="Das Team hinter vizmo"
         lead="Wir sind drei Gründerinnen und Gründer mit einem gemeinsamen Ziel: Eine Wohnung zu vermieten soll sich nicht mehr wie ein zweiter Job anfühlen."
+        aside={<TeamGlance people={team} />}
       />
       <Section>
         <ul className="grid gap-x-8 gap-y-12 sm:grid-cols-3">

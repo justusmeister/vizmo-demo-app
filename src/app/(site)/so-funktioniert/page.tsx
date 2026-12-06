@@ -4,6 +4,7 @@ import { BothSides, HowItWorks, howItWorksLead, Trust } from "@/features/site/ho
 import { ProductShots } from "@/features/site/product-shots";
 import { PageIntro, Section } from "@/features/site/section";
 import { FlowMarquee } from "@/features/site/flow-marquee";
+import { WhoDoesWhat } from "@/features/site/intro-asides";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/so-funktioniert/" },
@@ -16,7 +17,7 @@ export const metadata: Metadata = {
 export default function HowItWorksPage() {
   return (
     <>
-      <PageIntro title="So funktioniert vizmo" lead={howItWorksLead} />
+      <PageIntro title="So funktioniert vizmo" lead={howItWorksLead} aside={<WhoDoesWhat />} />
       <HowItWorks withHeading={false} />
       <ProductShots />
       <BothSides />

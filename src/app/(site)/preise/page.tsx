@@ -5,6 +5,7 @@ import { ButtonLink } from "@/components/ui/button";
 import { ComparisonTable, PricingCard } from "@/features/site/pricing";
 import { PageIntro, Section, SectionHeading } from "@/features/site/section";
 import { FlowMarquee } from "@/features/site/flow-marquee";
+import { PriceBars } from "@/features/site/intro-asides";
 
 export const metadata: Metadata = {
   alternates: { canonical: "/preise/" },
@@ -40,6 +41,7 @@ export default function PricingPage() {
       <PageIntro
         title="Sie zahlen vor allem, wenn es klappt"
         lead="Eine kleine Grundgebühr zum Start, der Rest nur bei erfolgreicher Vermietung. Ohne Vermietung bleibt es bei der Grundgebühr."
+        aside={<PriceBars />}
       />
 
       <Section>
