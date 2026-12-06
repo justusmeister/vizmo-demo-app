@@ -68,9 +68,9 @@ export default function PricingPage() {
 
       <Section>
         <SectionHeading title="Fragen zu den Preisen" />
-        <dl className="mt-8 max-w-3xl divide-y divide-line border-y border-line">
+        <dl className="mt-8 flex max-w-3xl flex-col gap-8">
           {questions.map((item) => (
-            <div key={item.q} className="py-6">
+            <div key={item.q}>
               <dt className="text-h2 font-medium">{item.q}</dt>
               <dd className="mt-2 text-slate">{item.a}</dd>
             </div>

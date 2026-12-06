@@ -161,13 +161,13 @@ export function PilotDetails() {
   return (
     <Section>
       <SectionHeading title="Was der Pilot für Sie heißt" lead="Sie vermieten mit vizmo, wir lernen aus jeder Besichtigung. Beides gehört zum Pilot." />
-      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-0">
-        {pilotTerms.map((side, index) => (
-          <div key={side.title} className={cx(index === 1 && "md:border-l md:border-line md:pl-12", index === 0 && "md:pr-12")}>
+      <div className="mt-12 grid gap-12 md:grid-cols-2">
+        {pilotTerms.map((side) => (
+          <div key={side.title}>
             <h3 className="font-display text-h1 font-bold">{side.title}</h3>
-            <ul className="mt-6 flex flex-col divide-y divide-line border-y border-line">
+            <ul className="mt-6 flex flex-col gap-4">
               {side.points.map((point) => (
-                <li key={point} className="flex items-start gap-4 py-4">
+                <li key={point} className="flex items-start gap-4">
                   <Check aria-hidden className="mt-2 size-4 shrink-0 text-night" strokeWidth={2.5} />
                   {point}
                 </li>
@@ -323,14 +323,14 @@ export function BothSides() {
   return (
     <Section>
       <SectionHeading title="Weniger Aufwand für Sie, ein eigener Termin für Interessenten" lead="vizmo nimmt Vermietern die Abstimmung ab und gibt Interessenten einen fairen, planbaren Ablauf." />
-      <div className="mt-12 grid gap-12 md:grid-cols-2 md:gap-0">
+      <div className="mt-12 grid gap-12 md:grid-cols-2">
         {sides.map((side, index) => (
-          <div key={side.title} className={cx(index === 1 && "md:mt-12 md:border-l md:border-line md:pl-12", index === 0 && "md:pr-12")}>
+          <div key={side.title} className={cx(index === 1 && "md:mt-12")}>
             <h3 className="font-display text-h1 font-bold md:text-section">{side.title}</h3>
             <p className="mt-4 max-w-[42ch] text-slate">{side.lead}</p>
-            <ul className="mt-8 flex flex-col divide-y divide-line border-y border-line">
+            <ul className="mt-8 flex flex-col gap-4">
               {side.points.map((point) => (
-                <li key={point} className="flex items-start gap-4 py-4">
+                <li key={point} className="flex items-start gap-4">
                   <Check aria-hidden className="mt-2 size-4 shrink-0 text-night" strokeWidth={2.5} />
                   {point}
                 </li>
@@ -406,7 +406,7 @@ export function Trust({ edgeFrom = "white" }: { edgeFrom?: "white" | "surface" }
       </ul>
       {/* The services behind the promises above, named in plain text (no logos: their use needs
           permission). Only what the site already says vizmo uses. */}
-      <div className="mt-24 grid gap-6 border-t border-white/15 pt-6 lg:grid-cols-[16rem_1fr]">
+      <div className="mt-24 grid gap-6 lg:grid-cols-[16rem_1fr]">
         <p className="text-lavender">Womit vizmo arbeitet</p>
         <ul className="grid gap-6 sm:grid-cols-3">
           {stack.map((item) => (

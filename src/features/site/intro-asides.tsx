@@ -35,16 +35,16 @@ export function PriceBars() {
   );
 }
 
-/** /so-funktioniert: who does what, in one glance. */
+/** /so-funktioniert: who does what, in one glance; vizmo's share sits on Nebel instead of behind a divider line. */
 export function WhoDoesWhat() {
   const sides = [
     { title: "Sie", points: ["Inserat anlegen", "Smartlock montieren", "Passende Interessenten einladen", "Mietvertrag schließen"] },
     { title: "vizmo", points: ["Bewerbungen sortieren", "Termine vergeben", "Identität prüfen", "Tür im Zeitfenster öffnen"] },
   ];
   return (
-    <div className={`${panel} grid grid-cols-2 gap-6`}>
+    <div className={`${panel} grid grid-cols-2 gap-2`}>
       {sides.map((side, index) => (
-        <div key={side.title} className={index === 1 ? "border-l border-line pl-6" : undefined}>
+        <div key={side.title} className={index === 1 ? "rounded-card bg-mist p-4" : "p-4"}>
           <p className="font-display text-h2 font-bold">{side.title}</p>
           <ul className="mt-4 flex flex-col gap-2 text-slate">
             {side.points.map((point) => (

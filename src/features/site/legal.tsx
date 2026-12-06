@@ -9,7 +9,7 @@ export function LegalPage({ title, updated, notice, children }: { title: string;
       <div className="mx-auto max-w-3xl">
         <h1 className="font-display text-hero font-bold">{title}</h1>
         <p className="mt-4 text-slate">Stand: {updated}</p>
-        {notice && <div className="mt-6 rounded-card border border-line bg-surface p-4 text-body text-night">{notice}</div>}
+        {notice && <div className="mt-6 rounded-card bg-surface p-4 text-body text-night">{notice}</div>}
         <div className="mt-12 flex flex-col gap-12">{children}</div>
       </div>
     </Container>

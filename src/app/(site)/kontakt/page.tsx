@@ -19,8 +19,8 @@ export default function ContactPage() {
           <div className="lg:col-start-2 lg:row-start-1">
             <ContactForm />
           </div>
-          <dl className="flex flex-col divide-y divide-line self-start border-y border-line lg:col-start-1 lg:row-start-1">
-            <div className="flex flex-col gap-2 py-4">
+          <dl className="flex flex-col gap-6 self-start lg:col-start-1 lg:row-start-1">
+            <div className="flex flex-col gap-2">
               <dt className="text-body text-slate">E-Mail</dt>
               <dd>
                 <a href={`mailto:${company.email}`} className="font-medium text-blue hover:text-deep-blue hover:underline">
@@ -28,7 +28,7 @@ export default function ContactPage() {
                 </a>
               </dd>
             </div>
-            <div className="flex flex-col gap-2 py-4">
+            <div className="flex flex-col gap-2">
               <dt className="text-body text-slate">Sie haben sich auf eine Wohnung beworben?</dt>
               <dd>Fragen zu Ihrer Bewerbung oder Besichtigung klären Sie am schnellsten über den Link in Ihrer E-Mail von vizmo.</dd>
             </div>

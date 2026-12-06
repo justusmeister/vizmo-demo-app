@@ -55,11 +55,11 @@ export function ComparisonTable() {
           <li key={row.label} className="border-t-2 border-night pt-4">
             <p className="font-medium">{row.label}</p>
             <dl className="mt-4 flex flex-col">
-              <div className="flex justify-between gap-4 border-b border-line py-2">
+              <div className="flex justify-between gap-4 py-2">
                 <dt className="text-slate">Makler</dt>
                 <dd className="text-right">{row.makler}</dd>
               </div>
-              <div className="flex justify-between gap-4 border-b border-line py-2">
+              <div className="flex justify-between gap-4 py-2">
                 <dt className="text-slate">Selbst vermieten</dt>
                 <dd className="text-right">{row.selbst}</dd>
               </div>
